@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParentPlus - Elder Care Assistance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f9ff;
+      color: #1d1d1d;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header {
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 120px 8% 60px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 58px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    .hero-text span {
+      color: #2563eb;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #2563eb;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 10px 25px rgba(37,99,235,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #1d4ed8;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 320px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #555;
+      font-size: 17px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: #2563eb;
+      font-size: 22px;
+    }
+
+    .feature-card p {
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .how-it-works {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border-radius: 25px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .step {
+      background: rgba(255,255,255,0.12);
+      padding: 30px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .step h3 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 40px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .stat-box h2 {
+      color: #2563eb;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .testimonial p {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .testimonial h4 {
+      color: #2563eb;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      text-align: center;
+      border-radius: 25px;
+      padding: 80px 8%;
+    }
+
+    .cta h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      color: #d1d5db;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+    }
+
+    @media(max-width: 768px) {
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ParentPlus</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#works">How It Works</a>
+      <a href="#stats">Impact</a>
+      <a href="#testimonials">Reviews</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Caring For Parents <span>Even From Far Away</span></h1>
+      <p>
+        ParentPlus is a smart elderly healthcare assistance platform that helps busy working people manage hospital visits, medicines, caretaker support, and health tracking for their parents.
+      </p>
+      <a href="#features" class="btn">Explore Features</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop" alt="Elder Care">
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-title">
+      <h2>Platform Features</h2>
+      <p>Everything needed to care for elderly parents remotely.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>🏥 Hospital Assistance</h3>
+        <p>Verified caretakers accompany elderly parents to hospitals, manage appointments, and ensure safe return home.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>💊 Medicine Tracking</h3>
+        <p>Track medicine schedules, refill reminders, dosage timings, and prescription updates in one dashboard.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>📍 Live Tracking</h3>
+        <p>Family members can monitor caretaker location and appointment status in real-time.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>📋 Doctor Notes</h3>
+        <p>Consultation details, prescriptions, and doctor instructions are uploaded directly into the app.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>🔔 Smart Notifications</h3>
+        <p>Receive medicine reminders, appointment alerts, refill warnings, and emergency updates instantly.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>🛡 Verified Caretakers</h3>
+        <p>All caretakers go through ID verification and safety checks for secure elderly assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="how-it-works">
+    <div class="section-title">
+      <h2>How It Works</h2>
+      <p>Simple process designed for families and elderly people.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>1️⃣ Book Service</h3>
+        <p>Family members schedule caretaker support through the app for hospital visits or medicine assistance.</p>
+      </div>
+
+      <div class="step">
+        <h3>2️⃣ Caretaker Arrives</h3>
+        <p>A verified caretaker visits the parent's location and assists throughout the journey.</p>
+      </div>
+
+      <div class="step">
+        <h3>3️⃣ Hospital Updates</h3>
+        <p>Doctor consultation details, prescriptions, and medicine purchases are updated live in the app.</p>
+      </div>
+
+      <div class="step">
+        <h3>4️⃣ Smart Follow-Up</h3>
+        <p>The app tracks medicine schedules and automatically reminds families before medicines finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="section-title">
+      <h2>Our Impact</h2>
+      <p>Helping families stay connected with care.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h2>10K+</h2>
+        <p>Elderly Assisted</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>5K+</h2>
+        <p>Verified Caretakers</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>24/7</h2>
+        <p>Emergency Support</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>98%</h2>
+        <p>Customer Satisfaction</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-title">
+      <h2>What Families Say</h2>
+      <p>Trusted by working professionals across India.</p>
+    </div>
+
+    <div class="testimonial-container">
+      <div class="testimonial">
+        <p>
+          “ParentPlus helped my parents attend hospital appointments while I was working in Bangalore. The updates and medicine tracking gave me peace of mind.”
+        </p>
+        <h4>— Arjun, Chennai</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “The caretaker support and prescription updates are extremely useful for families living far away from parents.”
+        </p>
+        <h4>— Priya, Coimbatore</h4>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “A very meaningful platform. The medicine reminder system and live tracking are excellent features.”
+        </p>
+        <h4>— Karthik, Hyderabad</h4>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Because Care Should Never Depend On Distance</h2>
+    <p>
+      ParentPlus connects families with trusted caretakers, healthcare support, and smart medicine management to ensure elderly parents receive proper care anytime, anywhere.
+    </p>
+    <a href="#" class="btn">Get Started</a>
+  </section>
+
+  <footer>
+    <p>© 2026 ParentPlus | Elder Care Assistance Platform</p>
+  </footer>
+
+</body>
+</html>
